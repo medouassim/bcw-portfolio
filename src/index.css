@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-ink: #070707;
+  --color-paper: #f2f2ec;
+  --color-accent: #ffb703; /* placeholder: we'll choose the real BCW accent later */
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+body {
+  font-family: var(--font-mono);
+  margin: 0;
+}
