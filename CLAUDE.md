@@ -25,7 +25,7 @@ Commands: `npm run dev`, `npm run build`, `npm run preview`.
 ## Code rules
 - Never hardcode text in components; add it to `translations.js` in EN and FR.
 - Use tokens, not raw hex: `ink` (background), `paper` (text), `accent` (fills, borders, large text), `accent-light` (small text, links).
-- Fonts: Syne for headlines (`font-display`), Space Grotesk for body. No yellow, no pure black.
+- Fonts: Bricolage Grotesque for headlines (`font-display`), Space Grotesk for body. No yellow, no pure black.
 - Use `ms-/me-/ps-/pe-/text-start`, not left/right classes (Arabic RTL comes in v2).
 - Everything must work without animation: respect `prefers-reduced-motion`; no parallax under 768px.
 - Images need `alt`, `width`, `height` and `loading="lazy"` (except the hero image). `avatar-cutout.webp` is not used in v1.

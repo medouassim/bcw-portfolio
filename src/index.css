@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Syne", sans-serif; /* headlines */
+  --font-display: "Bricolage Grotesque", sans-serif; /* headlines */
   --font-body: "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", monospace; /* tiny labels only */
   --color-ink: #10002b; /* background: deep purple, never pure black */
