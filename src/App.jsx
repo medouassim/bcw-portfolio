@@ -9,8 +9,21 @@ const LANGS = ["en", "fr"]; // add "ar" here once the Arabic text exists
 const detectLang = () =>
   navigator.language?.toLowerCase().startsWith("fr") ? "fr" : "en";
 
+const INTRO_KEY = "bcw-intro-played";
+
+// The intro plays once per session, and never for visitors who prefer reduced motion.
+const shouldPlayIntro = () => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    return !sessionStorage.getItem(INTRO_KEY);
+  } catch {
+    return true; // storage blocked by the browser: just play it
+  }
+};
+
 export default function App() {
   const [lang, setLang] = useState(detectLang());
+  const [showIntro, setShowIntro] = useState(shouldPlayIntro);
   const [started, setStarted] = useState(false);
   const t = translations[lang];
   const nextLang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
@@ -19,6 +32,15 @@ export default function App() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
+
+  useEffect(() => {
+    if (!showIntro) return;
+    try {
+      sessionStorage.setItem(INTRO_KEY, "1");
+    } catch {
+      // storage blocked: nothing to remember
+    }
+  }, [showIntro]);
 
   return (
     <div className="bg-ink text-paper min-h-screen">
@@ -32,7 +54,13 @@ export default function App() {
         </button>
       </header>
 
-      <CallIntro t={t.intro} onAnswered={() => setStarted(true)} />
+      {showIntro && (
+        <CallIntro
+          t={t.intro}
+          onLeave={() => setStarted(true)}
+          onDone={() => setShowIntro(false)}
+        />
+      )}
       <Hero t={t.hero} started={started} />
       <Services t={t.services} />
     </div>

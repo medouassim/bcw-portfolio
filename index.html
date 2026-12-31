@@ -10,9 +10,25 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* Fallback hero: hidden for 2s so it never flashes before the app starts */
+      #fallback { min-height: 100vh; box-sizing: border-box; padding: 6rem 1.5rem; background: #10002b; color: #f2f2ec; font-family: "Space Grotesk", sans-serif; animation: fallback-in 0s 2s both; }
+      #fallback h1 { font: 800 3rem/1 "Bricolage Grotesque", sans-serif; }
+      #fallback a { display: inline-block; padding: 0.75rem 1rem 0.75rem 0; color: #c77dff; }
+      @keyframes fallback-in { from { visibility: hidden; } to { visibility: visible; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown only if JS fails or is slow; React replaces it. Keep in sync with the EN hero in translations.js -->
+      <main id="fallback">
+        <p>Wassim · Fullstack developer</p>
+        <h1>Got a web problem? Call Wassim.</h1>
+        <p>I'm a fullstack developer. I build and fix websites, web apps and platforms, from a simple landing page to a full SaaS.</p>
+        <a href="https://wa.me/213656037519">Chat on WhatsApp</a>
+        <a href="mailto:mohaouassim@gmail.com">Send an email</a>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

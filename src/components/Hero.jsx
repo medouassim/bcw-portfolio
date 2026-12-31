@@ -15,20 +15,20 @@ export default function Hero({ t, started }) {
   return (
     <section className="min-h-screen flex items-center px-6 md:px-16 pt-24">
       <div className="max-w-4xl">
-        <p className="hero-item opacity-0 text-sm md:text-base text-paper/70 mb-6">{t.eyebrow}</p>
+        <p className="hero-item text-sm md:text-base text-paper/70 mb-6">{t.eyebrow}</p>
 
-        <h1 className="hero-item opacity-0 font-display font-extrabold leading-[0.95] text-5xl md:text-8xl tracking-tight">
+        <h1 className="hero-item font-display font-extrabold leading-[0.95] text-5xl md:text-8xl tracking-tight">
           {t.title}
         </h1>
 
-        <p className="hero-item opacity-0 mt-8 max-w-xl text-paper/80 leading-relaxed">{t.sub}</p>
+        <p className="hero-item mt-8 max-w-xl text-paper/80 leading-relaxed">{t.sub}</p>
 
-        <div className="hero-item opacity-0 mt-10 flex flex-wrap gap-4">
+        <div className="hero-item mt-10 flex flex-wrap gap-4">
           <a
             href={CONTACT.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="bg-paper text-ink px-6 py-3 rounded-lg font-medium hover:bg-accent transition-colors"
+            className="bg-paper text-ink px-6 py-3 rounded-lg font-medium hover:bg-accent-light transition-colors"
           >
             {t.whatsapp}
           </a>

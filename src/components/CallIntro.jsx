@@ -7,11 +7,27 @@ const PhoneIcon = () => (
   </svg>
 );
 
-export default function CallIntro({ t, onAnswered }) {
+export default function CallIntro({ t, onLeave, onDone }) {
   const root = useRef(null);
   const phone = useRef(null);
   const answeredRef = useRef(false);
+  const leavingRef = useRef(false);
   const [answered, setAnswered] = useState(false);
+
+  // lift the screen; the Skip button calls this directly
+  const leave = () => {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    answeredRef.current = true; // the auto-answer timer must do nothing now
+
+    onLeave();
+    gsap.to(root.current, {
+      yPercent: -100,
+      duration: 0.8,
+      ease: "power4.inOut",
+      onComplete: onDone,
+    });
+  };
 
   const answer = () => {
     if (answeredRef.current) return;
@@ -22,18 +38,8 @@ export default function CallIntro({ t, onAnswered }) {
     gsap.to(phone.current, { rotate: 0, scale: 0.9, duration: 0.2 });
     gsap.to(".ring-wave", { autoAlpha: 0, duration: 0.2 });
 
-    // let the "connected" text breathe, then lift the screen
-    gsap.delayedCall(1.4, onAnswered);
-    gsap.to(root.current, {
-      yPercent: -100,
-      duration: 0.9,
-      ease: "power4.inOut",
-      delay: 1.4,
-      onComplete: () => {
-        root.current.style.pointerEvents = "none";
-        document.body.style.overflow = "";
-      },
-    });
+    // let the "connected" text breathe, then leave
+    gsap.delayedCall(1, leave);
   };
 
   useEffect(() => {
@@ -53,7 +59,7 @@ export default function CallIntro({ t, onAnswered }) {
         .to(phone.current, { rotate: 0, duration: 0.06 });
     }, root);
 
-    const auto = setTimeout(answer, 6000);
+    const auto = setTimeout(answer, 3000);
 
     return () => {
       clearTimeout(auto);
@@ -89,12 +95,19 @@ export default function CallIntro({ t, onAnswered }) {
         {!answered && (
           <button
             onClick={answer}
-            className="bg-paper text-ink px-8 py-3 rounded-lg font-medium hover:bg-accent transition-colors"
+            className="bg-paper text-ink px-8 py-3 rounded-lg font-medium hover:bg-accent-light transition-colors"
           >
             {t.pickup}
           </button>
         )}
       </div>
+
+      <button
+        onClick={leave}
+        className="absolute bottom-8 min-h-11 px-6 text-sm text-paper/70 underline underline-offset-4 hover:text-accent-light transition-colors"
+      >
+        {t.skip}
+      </button>
     </div>
   );
 }
