@@ -34,7 +34,7 @@ export default function Hero({ t, started }) {
           </a>
           <a
             href={CONTACT.email}
-            className="border border-paper/40 px-6 py-3 rounded-lg hover:border-accent hover:text-accent transition-colors"
+            className="border border-paper/40 px-6 py-3 rounded-lg hover:border-accent hover:text-accent-light transition-colors"
           >
             {t.email}
           </a>

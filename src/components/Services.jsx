@@ -34,7 +34,7 @@ export default function Services({ t }) {
             className="service-card border border-paper/15 rounded-xl p-8 hover:border-accent transition-colors"
           >
             <span className="text-sm text-paper/40">0{i + 1}</span>
-            <p className="mt-6 text-accent">{item.problem}</p>
+            <p className="mt-6 text-accent-light">{item.problem}</p>
             <h3 className="mt-2 font-display font-extrabold text-2xl md:text-3xl">
               {item.name}
             </h3>
