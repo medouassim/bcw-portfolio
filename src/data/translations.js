@@ -20,7 +20,7 @@ export const translations = {
       sub: "I'm a fullstack developer. I build and fix websites, web apps and platforms, from a simple landing page to a full SaaS.",
       whatsapp: "Chat on WhatsApp",
       email: "Send an email",
-      imageAlt: "Illustration of Wassim looking at his phone, with a glowing line running from it across a city to a server tower",
+      imageAlt: "Illustration of a developer working at his computer at night, code on the screen, while a phone rings on the desk",
     },
     services: {
       title: "What I solve.",
@@ -64,7 +64,7 @@ export const translations = {
       sub: "Je suis développeur fullstack. Je crée et je répare des sites, des applications web et des plateformes, de la simple landing page au SaaS complet.",
       whatsapp: "Écrire sur WhatsApp",
       email: "Envoyer un e-mail",
-      imageAlt: "Illustration de Wassim regardant son téléphone, d'où part une ligne lumineuse qui traverse une ville jusqu'à une tour de serveurs",
+      imageAlt: "Illustration d'un développeur travaillant sur son ordinateur la nuit, du code à l'écran, pendant qu'un téléphone sonne sur le bureau",
     },
     services: {
       title: "Ce que je résous.",

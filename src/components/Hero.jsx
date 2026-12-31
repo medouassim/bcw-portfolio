@@ -44,10 +44,10 @@ export default function Hero({ t, started }) {
       {/* negative end margin: the image runs to the screen edge, so there is no hard right side */}
       <div className="hero-item w-4/5 md:w-auto ms-auto -me-6 md:-me-16">
         <img
-          src="/images/hero-phone.webp"
+          src="/images/hero-desk.webp"
           alt={t.imageAlt}
-          width={1122}
-          height={835}
+          width={1586}
+          height={992}
           fetchPriority="high"
           className="hero-image w-full h-auto"
         />

@@ -21,10 +21,11 @@ body {
 }
 
 /* Fades the hero image into the background. Black = visible, transparent = hidden.
-   "intersect" keeps only what both gradients show. */
+   "intersect" keeps only what both gradients show.
+   The bottom fade starts at 94% so the ringing phone stays fully visible. */
 .hero-image {
   mask-image:
     linear-gradient(to right, transparent, black 35%),
-    linear-gradient(to bottom, transparent, black 15%, black 60%, transparent);
+    linear-gradient(to bottom, transparent, black 8%, black 94%, transparent);
   mask-composite: intersect;
 }
