@@ -13,11 +13,11 @@ export default function Hero({ t, started }) {
   }, [started]);
 
   return (
-    <section className="min-h-screen flex items-center px-6 md:px-16 pt-24">
-      <div className="max-w-4xl">
+    <section className="min-h-screen grid md:grid-cols-2 content-center items-center gap-12 px-6 md:px-16 pt-24">
+      <div>
         <p className="hero-item text-sm md:text-base text-paper/70 mb-6">{t.eyebrow}</p>
 
-        <h1 className="hero-item font-display font-extrabold leading-[0.95] text-5xl md:text-8xl tracking-tight">
+        <h1 className="hero-item font-display font-extrabold leading-[0.95] text-5xl lg:text-7xl xl:text-8xl tracking-tight">
           {t.title}
         </h1>
 
@@ -39,6 +39,18 @@ export default function Hero({ t, started }) {
             {t.email}
           </a>
         </div>
+      </div>
+
+      {/* negative end margin: the image runs to the screen edge, so there is no hard right side */}
+      <div className="hero-item w-4/5 md:w-auto ms-auto -me-6 md:-me-16">
+        <img
+          src="/images/hero-phone.webp"
+          alt={t.imageAlt}
+          width={1122}
+          height={835}
+          fetchPriority="high"
+          className="hero-image w-full h-auto"
+        />
       </div>
     </section>
   );
